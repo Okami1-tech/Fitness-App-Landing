@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Fitness | Okami Nalado</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-bg: #0f0f0f;
+            --text: #f8f8f8;
+            --gold: #D4AF37;
+            --luxury-purple: #6A0DAD;
+            --electric-cyan: #00D0FF;
+            --card-bg: #1a1a1a;
+            --border: #2a2a2a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--electric-cyan), #00F0FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--electric-cyan);
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        .hero {
+            padding: 150px 0;
+            text-align: center;
+            background: linear-gradient(rgba(10, 10, 10, 0.8), rgba(10, 10, 10, 0.9)), url('https://placehold.co/1200x700/1a1a1a/00D0FF?text=Fitness+Coach') center/cover no-repeat;
+            position: relative;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--electric-cyan), #00F0FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #ccc;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--electric-cyan), #00F0FF);
+            color: #000;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 208, 255, 0.4);
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            background: linear-gradient(90deg, var(--electric-cyan), #00F0FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--electric-cyan);
+            box-shadow: 0 10px 30px rgba(0, 208, 255, 0.2);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--electric-cyan);
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .package-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+        }
+        
+        .package-card.popular {
+            border: 2px solid var(--electric-cyan);
+            position: relative;
+            transform: scale(1.05);
+        }
+        
+        .package-card.popular::before {
+            content: 'MOST POPULAR';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--electric-cyan);
+            color: #000;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+        
+        .package-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--electric-cyan);
+            box-shadow: 0 10px 30px rgba(0, 208, 255, 0.2);
+        }
+        
+        .package-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--electric-cyan);
+            margin: 20px 0;
+        }
+        
+        .package-features {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+        
+        .package-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+        }
+        
+        .package-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .package-features li::before {
+            content: '✓';
+            color: var(--electric-cyan);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .trainer-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .trainer-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .trainer-image img {
+            width: 100%;
+            display: block;
+        }
+        
+        .trainer-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--electric-cyan), #00F0FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .trainer-text p {
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 30px;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 4rem;
+            color: var(--electric-cyan);
+            opacity: 0.2;
+            font-family: serif;
+        }
+        
+        .testimonial-text {
+            margin-top: 20px;
+            margin-bottom: 20px;
+            font-style: italic;
+            color: #ccc;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+        
+        .author-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .trainer-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .package-card.popular {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Elite Fitness</div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#packages">Packages</a></li>
+                        <li><a href="#trainer">About Trainer</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Transform Your Body, Transform Your Life</h1>
+            <p>Personalized fitness coaching to help you achieve your goals and live your best life</p>
+            <a href="#contact" class="btn">Start Your Journey</a>
+        </div>
+    </section>
+
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Personal Training</h3>
+                    <p>One-on-one sessions tailored to your specific goals and fitness level.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <h3>Nutrition Coaching</h3>
+                    <p>Custom meal plans and nutritional guidance to fuel your transformation.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Group Training</h3>
+                    <p>Small group sessions for motivation and community support.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Wellness Programs</h3>
+                    <p>Holistic approach to health including stress management and lifestyle coaching.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-weight"></i>
+                    </div>
+                    <h3>Weight Loss Coaching</h3>
+                    <p>Specialized programs to help you shed pounds safely and effectively.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>Strength Training</h3>
+                    <p>Build muscle and increase strength with targeted resistance training.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="packages" class="section">
+        <div class="container">
+            <h2 class="section-title">Training Packages</h2>
+            <div class="packages-grid">
+                <div class="package-card">
+                    <h3>Starter Package</h3>
+                    <div class="package-price">$99</div>
+                    <p>Perfect for beginners looking to establish a foundation</p>
+                    <ul class="package-features">
+                        <li>4 training sessions per month</li>
+                        <li>Basic fitness assessment</li>
+                        <li>General workout plan</li>
+                        <li>Email support</li>
+                    </ul>
+                    <a href="#contact" class="btn">Get Started</a>
+                </div>
+                
+                <div class="package-card popular">
+                    <h3>Elite Package</h3>
+                    <div class="package-price">$249</div>
+                    <p>Comprehensive program for maximum results</p>
+                    <ul class="package-features">
+                        <li>12 training sessions per month</li>
+                        <li>Detailed fitness assessment</li>
+                        <li>Custom workout plans</li>
+                        <li>Nutrition guidance</li>
+                        <li>Progress tracking</li>
+                        <li>24/7 support</li>
+                    </ul>
+                    <a href="#contact" class="btn">Get Started</a>
+                </div>
+                
+                <div class="package-card">
+                    <h3>Transformation Package</h3>
+                    <div class="package-price">$499</div>
+                    <p>Intensive program for dramatic results</p>
+                    <ul class="package-features">
+                        <li>24 training sessions per month</li>
+                        <li>Comprehensive assessment</li>
+                        <li>Personalized nutrition plan</li>
+                        <li>Supplement guidance</li>
+                        <li>Body composition analysis</li>
+                        <li>Weekly check-ins</li>
+                        <li>6-month transformation program</li>
+                    </ul>
+                    <a href="#contact" class="btn">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="trainer" class="section">
+        <div class="container">
+            <div class="trainer-info">
+                <div class="trainer-image">
+                    <img src="https://placehold.co/600x400/1a1a1a/00D0FF?text=Trainer" alt="Fitness Trainer">
+                </div>
+                <div class="trainer-text">
+                    <h2>About Your Trainer</h2>
+                    <p>Meet Alex Johnson, certified personal trainer with 10+ years of experience helping clients achieve their fitness goals. Alex holds certifications from NASM and ACSM and specializes in functional fitness and injury prevention.</p>
+                    <p>Alex believes in a holistic approach to fitness that combines strength training, cardiovascular exercise, and proper nutrition. His clients appreciate his personalized approach and motivational support.</p>
+                    <p>As a former competitive athlete, Alex understands the dedication required to reach peak performance. He brings that same commitment to helping clients transform their bodies and lives.</p>
+                    <a href="#contact" class="btn">Book a Session</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="section">
+        <div class="container">
+            <h2 class="section-title">Client Success Stories</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Alex transformed my life! In just 6 months, I lost 40 pounds and gained incredible strength. His personalized approach and constant motivation made all the difference."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-image">
+                            <img src="https://placehold.co/50x50/1a1a1a/00D0FF?text=JS" alt="Client">
+                        </div>
+                        <div>
+                            <h4>Jennifer Smith</h4>
+                            <p>Lost 40 lbs in 6 months</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "I've tried many trainers before, but Alex is different. He creates workouts that are challenging yet achievable and always keeps me motivated to push harder."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-image">
+                            <img src="https://placehold.co/50x50/1a1a1a/00D0FF?text=MR" alt="Client">
+                        </div>
+                        <div>
+                            <h4>Michael Rodriguez</h4>
+                            <p>Improved strength by 80%</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "The nutrition guidance alone was worth it. Alex helped me develop healthy eating habits that I can maintain for life. My energy levels have never been higher!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-image">
+                            <img src="https://placehold.co/50x50/1a1a1a/00D0FF?text=EP" alt="Client">
+                        </div>
+                        <div>
+                            <h4>Emma Peterson</h4>
+                            <p>Increased energy & vitality</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">Start Your Transformation</h2>
+            <div class="contact-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="Your Name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="Your Email">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" placeholder="Your Phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="package">Package Interested In</label>
+                        <select id="package">
+                            <option value="">Select Package</option>
+                            <option value="starter">Starter Package</option>
+                            <option value="elite">Elite Package</option>
+                            <option value="transformation">Transformation Package</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="message">Your Goals</label>
+                    <textarea id="message" placeholder="Tell us about your fitness goals"></textarea>
+                </div>
+                <button class="btn">Get Started</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Elite Fitness. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
